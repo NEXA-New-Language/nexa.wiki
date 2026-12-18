@@ -16,7 +16,7 @@ fn main() {
         var prime = true
         var d = 3
         while d * d <= n {
-            if n % d == 0 { prime = false; break }
+            if n % d == 0 { prime = false }
             d = d + 2
         }
         if prime { count = count + 1 }
@@ -86,12 +86,19 @@ ui {
         Text("TODO")
         TextField(text)
         Button("追加") {
-            if trim(text) != "" { append(todos, trim(text)); text = ""; save_todos() }
+            if text != "" {
+                append(todos, text)
+                text = ""
+                save_todos()
+            }
         }
         ForEach(todos) { item in
             HStack {
                 Text(item)
-                Button("削除") { todos = remove(todos, item); save_todos() }
+                Button("削除") {
+                    todos = remove(todos, item)
+                    save_todos()
+                }
             }
         }
         on_appear { load_todos() }

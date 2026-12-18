@@ -51,11 +51,11 @@ fn main() {
 }
 ```
 
-認証が必要なAPIでは、`http_get_with_headers` でヘッダーを渡します。認証ヘッダーは `Authorization` を使うのが推奨です。
+認証が必要なAPIでは、`http_get_headers(url, headers)` でヘッダーを渡します（POSTの場合は `http_post_headers(url, body, headers)`）。認証ヘッダーは `Authorization` を使うのが推奨です。
 
 ```nexa
 var headers = {"Authorization": "Bearer <token>", "User-Agent": "nexa"}
-var body = http_get_with_headers("https://api.example.com/me", headers)
+var body = http_get_headers("https://api.example.com/me", headers)
 ```
 
 トークンはソースコードに直接書いてコミットしないでください。
@@ -86,7 +86,7 @@ ui {
         Text("TODO")
         TextField(text)
         Button("追加") {
-            if trim(text) != "" { todos = push(todos, trim(text)); text = ""; save_todos() }
+            if trim(text) != "" { todos = append(todos, trim(text)); text = ""; save_todos() }
         }
         ForEach(todos) { item in
             HStack {
@@ -101,7 +101,7 @@ ui {
 
 ポイント:
 
-- `push` と `remove` は新しい配列を返すので、`todos = push(todos, ...)` のようにstateへ再代入します。この再代入が再描画のきっかけになります。
+- `append` と `remove` は新しい配列を返すので、`todos = append(todos, ...)` のようにstateへ再代入します。この再代入が再描画のきっかけになります。
 - 保存は `join(todos, "\n")` で改行区切りのテキストにし、読み込みは `split(..., "\n")` で配列に戻します。ファイルが無い／空のときは `load_text` が空文字列を返すので、その場合は何もしません。
 - `remove(todos, item)` は最初に一致した要素を消します。同名のTODOが複数ある場合は注意してください。
 - UIアプリは Windows と Apple Silicon Mac を中心に対応しています（[FAQ](FAQ) 参照）。

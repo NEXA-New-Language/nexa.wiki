@@ -45,7 +45,7 @@ nexa add --git <url> # git URLから直接追加
 そのまま書けます。要素の型は、後で追加する値から推論されます。
 
 ```nexa
-fn main() {
+action main() {
     var xs = []
     append(xs, 1)
     append(xs, 2)

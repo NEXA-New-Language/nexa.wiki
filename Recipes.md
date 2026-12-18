@@ -73,7 +73,14 @@ state text = ""
 state todos = []
 
 fn save_todos() {
-    save_text("todos.txt", join(todos, "\n"))
+    var out = ""
+    var i = 0
+    while i < len(todos) {
+        if i > 0 { out = out + "\n" }
+        out = out + todos[i]
+        i = i + 1
+    }
+    save_text("todos.txt", out)
 }
 
 fn load_todos() {
@@ -93,13 +100,7 @@ ui {
             }
         }
         ForEach(todos) { item in
-            HStack {
-                Text(item)
-                Button("削除") {
-                    todos = remove(todos, item)
-                    save_todos()
-                }
-            }
+            Text(item)
         }
         on_appear { load_todos() }
     }
@@ -109,8 +110,8 @@ ui {
 ポイント:
 
 - `append(todos, ...)` はその場で追加します（再代入不要）。stateが変わると画面が再描画されます。
-- 保存は `join(todos, "\n")` で改行区切りのテキストにし、読み込みは `split(..., "\n")` で配列に戻します。ファイルが無い／空のときは `load_text` が空文字列を返すので、その場合は何もしません。
-- `remove(todos, item)` は最初に一致した要素を消します。同名のTODOが複数ある場合は注意してください。
+- 保存は、ループで改行区切りの文字列を組み立ててから `save_text` で書き込みます。読み込みは `split(..., "\n")` で配列に戻します。ファイルが無い／空のときは `load_text` が空文字列を返すので、その場合は何もしません。
+- TODOの削除は今後の課題です。現在の配列操作は `append` と `len` のみのため、この例では削除機能は含めていません。
 - UIアプリは Windows と Apple Silicon Mac を中心に対応しています（[FAQ](FAQ) 参照）。
 
 ---

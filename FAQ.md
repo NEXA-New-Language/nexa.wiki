@@ -47,13 +47,13 @@ nexa add --git <url> # git URLから直接追加
 ```nexa
 fn main() {
     var xs = []
-    xs = append(xs, 1)
-    xs = append(xs, 2)
+    append(xs, 1)
+    append(xs, 2)
     print(len(xs)) // 2
 }
 ```
 
-`append` は新しい配列を返すので、`xs = append(xs, ...)` のように再代入してください。UIのstateでも `state todos = []` のように使えます（[Recipes](Recipes) のTODOアプリ参照）。
+`append` はその場で追加します（再代入不要）。UIのstateでも `state todos = []` のように使えます（[Recipes](Recipes) のTODOアプリ参照）。
 
 ## Q6. エラーが出たらどうすればいいですか？
 

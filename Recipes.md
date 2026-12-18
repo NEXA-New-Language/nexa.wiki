@@ -86,7 +86,7 @@ ui {
         Text("TODO")
         TextField(text)
         Button("追加") {
-            if trim(text) != "" { todos = append(todos, trim(text)); text = ""; save_todos() }
+            if trim(text) != "" { append(todos, trim(text)); text = ""; save_todos() }
         }
         ForEach(todos) { item in
             HStack {
@@ -101,7 +101,7 @@ ui {
 
 ポイント:
 
-- `append` と `remove` は新しい配列を返すので、`todos = append(todos, ...)` のようにstateへ再代入します。この再代入が再描画のきっかけになります。
+- `append(todos, ...)` はその場で追加します（再代入不要）。stateが変わると画面が再描画されます。
 - 保存は `join(todos, "\n")` で改行区切りのテキストにし、読み込みは `split(..., "\n")` で配列に戻します。ファイルが無い／空のときは `load_text` が空文字列を返すので、その場合は何もしません。
 - `remove(todos, item)` は最初に一致した要素を消します。同名のTODOが複数ある場合は注意してください。
 - UIアプリは Windows と Apple Silicon Mac を中心に対応しています（[FAQ](FAQ) 参照）。

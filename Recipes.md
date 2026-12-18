@@ -9,7 +9,7 @@ NEXAの実例集です。基本的な疑問は [FAQ](FAQ) を、詳しい仕様�
 ```nexa
 // 100万以下の素数を数える
 // 2は最初から数え、奇数だけを調べる
-fn main() {
+action main() {
     var count = 1
     var n = 3
     while n <= 1000000 {
@@ -38,7 +38,7 @@ nexa run primes.nexa
 `http_get` でAPIを叩き、`json_get_string` でJSONの文字列フィールドを取り出します。HTTPにはシステムの `curl` が必要です（[FAQ](FAQ) 参照）。失敗時は空文字列が返るので、必ず確認してください。
 
 ```nexa
-fn main() {
+action main() {
     var body = http_get("https://api.github.com/repos/NEXA-New-Language/nexa")
     if body == "" {
         print("リクエストに失敗しました。curlが入っているか確認してください")
@@ -72,7 +72,7 @@ var body = http_get_headers("https://api.example.com/me", headers)
 state text = ""
 state todos = []
 
-fn save_todos() {
+action save_todos() {
     var out = ""
     var i = 0
     while i < len(todos) {
@@ -83,7 +83,7 @@ fn save_todos() {
     save_text("todos.txt", out)
 }
 
-fn load_todos() {
+action load_todos() {
     var saved = load_text("todos.txt")
     if saved != "" { todos = split(saved, "\n") }
 }

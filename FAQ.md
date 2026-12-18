@@ -26,7 +26,7 @@ CLIは Linux（ARM64 / x86_64）、Windows（x86_64）、Mac（Intel / Apple Sil
 
 ## Q3. HTTPを使うには何が必要ですか？
 
-`curl` コマンドが必要です。NEXAのHTTP機能（`http_get` / `http_post`、ヘッダー付きの `http_get_with_headers` など）は、内部でシステムの `curl` を呼び出します。`curl` がPATHにない環境ではHTTPリクエストは失敗します。失敗時は空文字列が返るので、戻り値が `""` でないか確認してください。使い方は [Recipes](Recipes) の「HTTP + JSON」を見てください。
+`curl` コマンドが必要です。NEXAのHTTP機能（`http_get` / `http_post`、ヘッダー付きの `http_get_headers(url, headers)` / `http_post_headers(url, body, headers)`）は、内部でシステムの `curl` を呼び出します。`curl` がPATHにない環境ではHTTPリクエストは失敗します。失敗時は空文字列が返るので、戻り値が `""` でないか確認してください。使い方は [Recipes](Recipes) の「HTTP + JSON」を見てください。
 
 ## Q4. パッケージはどう使いますか？
 
@@ -47,13 +47,13 @@ nexa add --git <url> # git URLから直接追加
 ```nexa
 fn main() {
     var xs = []
-    xs = push(xs, 1)
-    xs = push(xs, 2)
+    xs = append(xs, 1)
+    xs = append(xs, 2)
     print(len(xs)) // 2
 }
 ```
 
-`push` は新しい配列を返すので、`xs = push(xs, ...)` のように再代入してください。UIのstateでも `state todos = []` のように使えます（[Recipes](Recipes) のTODOアプリ参照）。
+`append` は新しい配列を返すので、`xs = append(xs, ...)` のように再代入してください。UIのstateでも `state todos = []` のように使えます（[Recipes](Recipes) のTODOアプリ参照）。
 
 ## Q6. エラーが出たらどうすればいいですか？
 

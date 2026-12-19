@@ -6,11 +6,11 @@ NEXAのよくある質問です。実例は [Recipes](Recipes) を、詳しい�
 
 [Releases](https://github.com/NEXA-New-Language/nexa/releases) から、5つのターゲット向けバイナリを配布しています。
 
-- Linux x86_64: `nexa-linux-x86_64.tar.gz`
-- Linux ARM64: `nexa-linux-aarch64.tar.gz`
-- Windows x86_64: `nexa-windows-x86_64.zip`
-- Mac Intel: `nexa-macos-x86_64.tar.gz`
-- Mac Apple Silicon: `nexa-macos-aarch64.tar.gz`
+- Linux x86_64: `nexa-1.7.0-x86_64-linux.tar.gz`
+- Linux ARM64: `nexa-1.7.0-aarch64-linux.tar.gz`
+- Windows x86_64: `nexa-1.7.0-x86_64-windows.zip`
+- Mac Intel: `nexa-1.7.0-x86_64-macos.tar.gz`
+- Mac Apple Silicon: `nexa-1.7.0-aarch64-macos.tar.gz`
 
 macOS / Linuxでは、インストーラースクリプト `install.sh` が使えます（`~/.local/bin` に入ります。PATHが通っていない場合は追加してください）。
 
@@ -22,7 +22,7 @@ Windowsではzipを展開し、`nexa.exe` のあるフォルダをPATHに追加�
 
 ## Q2. 対応OSは何ですか？
 
-CLIは Linux（ARM64 / x86_64）、Windows（x86_64）、Mac（Intel / Apple Silicon）に対応しています。宣言的UIのアプリは Windows と Apple Silicon Mac を中心に対応しています。最新の対応状況は [Official docs](https://nexa-new-language.github.io/) で確認してください。
+CLIは Linux（ARM64 / x86_64）、Windows（x86_64）、Mac（Intel / Apple Silicon）に対応しています。宣言的UIのアプリは Windows x86_64、Apple Silicon Mac、Linux（x86_64/ARM）に対応しています（Intel MacはUI対象外です）。最新の対応状況は [Official docs](https://nexa-new-language.github.io/) で確認してください。
 
 ## Q3. HTTPを使うには何が必要ですか？
 
